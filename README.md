@@ -1,6 +1,33 @@
 # LX Music Share (落雪音乐私有云分享服务)
 
-`lx-music-share` 是为“落雪全家桶”（LX Music Desktop / Mobile）量身打造的私有云音乐分享服务与单页播放系统。支持跨设备、微信内置浏览器与移动端高保真还原播放，具备单曲异步持久化、沉浸式大视窗歌词、听友留言互动与自适应过期物理清理（TTL）能力。
+**Self-hosted audio sharing and playback pages for the LX Music ecosystem.**
+
+LX Music Share is an independent FastAPI service that creates expiring web playback links for audio supplied by clients and authorized for sharing. It combines SQLite storage, mobile-friendly playback pages, optional cover art and timed lyrics, comments, and scheduled expiry cleanup. The repository does not include an audio catalog or identify a public demo.
+
+`lx-music-share` 是面向落雪音乐生态的独立自托管分享服务。客户端将有权分享的音频及相应元数据交给服务端，生成可设置有效期的移动端播放单页。后端使用 FastAPI 和 SQLite，支持封面、歌词展示、留言与定时过期清理。本仓库不提供音乐资源库或公开演示站点。
+
+> **Usage / 使用范围:** Only share material you own or are authorized to distribute. The server stores submitted media and metadata; links may be accessible to anyone who has them. An optional `SHARE_TOKEN` protects share creation, not access to every shared link. This is a self-hosted project, not a hosted music service. Current production availability or maintenance commitments are not asserted here.
+>
+> 仅分享自己拥有版权或已获授权的内容。服务端会保存客户端提交的媒体及元数据；持有链接的人可能可以访问分享页。`SHARE_TOKEN` 用于保护创建分享接口，并不等同于为每条分享链接提供访问控制。本项目仅提供自托管代码，不承诺线上服务可用性或持续维护。
+
+[本地启动 / Local quickstart](#本地启动--local-quickstart) · [使用截图](#使用截图)
+
+## 本地启动 / Local quickstart
+
+Python 3.10+ is recommended. Install the dependencies and launch the local HTTP service; this health check does not require any audio files or external media.
+
+建议使用 Python 3.10+。下面只启动本地服务并检查健康状态，不需要任何音频文件或外部媒体。
+
+```bash
+git clone https://github.com/xiaoran7/lx-music-share.git
+cd lx-music-share
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+BASE_URL=http://127.0.0.1:8920 uvicorn server:app --host 127.0.0.1 --port 8920
+```
+
+Open / 打开 `http://127.0.0.1:8920/healthz` for the service health response.
 
 ---
 
@@ -201,6 +228,6 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## 📜 许可协议与免责声明
 
-1. 本项目基于 [MIT License](LICENSE) 协议开源。
-2. 本项目不提供、不储存任何受版权保护的音频或媒体资源。播放与分享功能所用音频直链均由用户本地客户端解析推送，内容的合法性与版权归属由相应原始来源及使用者自行承担，请自觉尊重版权并支持正版音乐。
+1. 项目此前 README 声明采用 MIT License，但当前仓库默认分支尚无独立许可证文件。再分发前请向维护者确认许可证文本。
+2. 本仓库不附带音乐资源。自托管服务会保存客户端提交或指定的媒体，部署者与使用者必须确保有权保存及分享相应内容。
 3. 本项目仅供个人技术研究、全栈工程学习与交流使用，禁止用于任何商业营利场景。
